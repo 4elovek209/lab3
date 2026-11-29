@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 
-typedef struct {
+typedef struct Node {
     int value;
     struct Node *next;
 } Node;
@@ -12,6 +12,7 @@ typedef struct {
     Node *top;
     size_t size;
 } Stack;
+
 
 void stack_init(Stack *stack);
 int stack_push(Stack *stack, int value);
