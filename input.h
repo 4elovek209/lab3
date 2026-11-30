@@ -1,10 +1,5 @@
 #ifndef INPUT_H
-#define INPUT.H
-#include<stddef.h>
-int parse_numbers(
-    const char *line,
-    int *numbers,
-    size_t capacity,
-    size_t *count
-);
+#define INPUT_H
+#include "stack.h"
+int parse_numbers_to_stack(char *line,Stack *stack);
 #endif

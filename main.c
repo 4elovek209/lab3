@@ -1,26 +1,32 @@
 #include <stdio.h>
 
+#include "input.h"
 #include "stack.h"
+
+#define LINE_SIZE 1024
 
 int main(void)
 {
+    char line[LINE_SIZE];
     Stack stack;
+
     stack_init(&stack);
 
-    stack_push(&stack, 10);
-    stack_push(&stack, 20);
-    stack_push(&stack, 30);
+    printf("Введите целые числа через пробел: ");
 
-    printf("Стек: ");
-    stack_print(&stack);
-
-    int value;
-
-    if (stack_pop(&stack, &value)) {
-        printf("Извлечено: %d\n", value);
+    if (fgets(line, sizeof(line), stdin) == NULL) {
+        fprintf(stderr, "Ошибка чтения строки\n");
+        return 1;
     }
 
-    printf("После pop: ");
+    if (!parse_numbers_to_stack(line, &stack)) {
+        fprintf(stderr, "Ошибка: введите целые числа через пробел\n");
+        return 1;
+    }
+
+    printf("Введённая строка: %s", line);
+
+    printf("Содержимое стека: ");
     stack_print(&stack);
 
     stack_clear(&stack);
