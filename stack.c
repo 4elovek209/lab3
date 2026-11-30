@@ -51,6 +51,23 @@ void stack_print(Stack * stack)
     }
     puts("");
 }
+int stack_save_in_file(Stack * stack)
+{
+    FILE *fp = fopen("saved_stack.txt","w");
+    if (fp == NULL)
+    {
+        printf("Ошибка открытия файла");
+        return 1;
+    }
+    Node *current = stack->top;
+    while (current != NULL)
+    {
+        fprintf(fp,"%d ",current->value);
+        current = current->next;
+    }
+    fclose(fp);
+
+}
 void stack_clear(Stack * stack)
 {
     int value;

@@ -6,7 +6,13 @@
 #define LINE_SIZE 1024
 
 int main(void)
-{
+{   
+    FILE *fp = fopen("saved_stack.txt", "w");
+    if (fp == NULL)
+    {
+        printf("Ошибка чтения файла");
+        return 1;
+    }
     char line[LINE_SIZE];
     Stack stack;
 
@@ -23,13 +29,7 @@ int main(void)
         fprintf(stderr, "Ошибка: введите целые числа через пробел\n");
         return 1;
     }
-
-    printf("Введённая строка: %s", line);
-
-    printf("Содержимое стека: ");
-    stack_print(&stack);
-
-    stack_clear(&stack);
-
+    
+    stack_save_in_file(&stack);
     return 0;
 }
