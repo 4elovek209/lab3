@@ -53,7 +53,7 @@ void stack_print(Stack * stack)
 }
 int stack_save_in_file(Stack * stack)
 {
-    FILE *fp = fopen("saved_stack.txt","w");
+    FILE *fp = fopen("saved_stack.txt","a");
     if (fp == NULL)
     {
         printf("Ошибка открытия файла");
@@ -65,8 +65,9 @@ int stack_save_in_file(Stack * stack)
         fprintf(fp,"%d ",current->value);
         current = current->next;
     }
+    fprintf(fp,"\n");
     fclose(fp);
-
+    return 0;
 }
 void stack_clear(Stack * stack)
 {

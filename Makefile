@@ -1,8 +1,8 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Wpedantic -std=c11
 TARGET = lab3
-lab3: main.o stack.o input.o
-	$(CC) main.o stack.o input.o -o lab3
+lab3: main.o stack.o input.o sorting.o
+	$(CC) main.o stack.o input.o sorting.o -o lab3
 
 main.o: main.c stack.h
 	$(CC) $(CFLAGS) -c main.c -o main.o
@@ -10,5 +10,7 @@ stack.o: stack.c stack.h
 	$(CC) $(CFLAGS) -c stack.c -o stack.o
 input.o: input.c input.h
 	$(CC) $(CFLAGS) -c input.c -o input.o
+sorting.o: sorting.c sorting.h
+	$(CC) $(CFLAGS) -c sorting.c -o sorting.o
 clean:
-	rm -f main.o stack.o lab3 input.o
+	rm -f main.o stack.o lab3 input.o sorting.o

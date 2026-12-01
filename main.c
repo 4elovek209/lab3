@@ -2,7 +2,7 @@
 
 #include "input.h"
 #include "stack.h"
-
+#include "sorting.h"
 #define LINE_SIZE 1024
 
 int main(void)
@@ -29,7 +29,8 @@ int main(void)
         fprintf(stderr, "Ошибка: введите целые числа через пробел\n");
         return 1;
     }
-    
+    stack_save_in_file(&stack);
+    stack_insertion_sort(&stack);
     stack_save_in_file(&stack);
     return 0;
 }
