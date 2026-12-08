@@ -51,15 +51,16 @@ void stack_print(Stack * stack)
     }
     puts("");
 }
-int stack_save_in_file(Stack * stack)
+int stack_save_in_file(Stack * stack, char name_of_line[25],const char *read_or_write)
 {
-    FILE *fp = fopen("saved_stack.txt","a");
+    FILE *fp = fopen("saved_stack.txt",read_or_write);
     if (fp == NULL)
     {
         printf("Ошибка открытия файла");
         return 1;
     }
     Node *current = stack->top;
+    fprintf(fp,"%s",name_of_line);
     while (current != NULL)
     {
         fprintf(fp,"%d ",current->value);

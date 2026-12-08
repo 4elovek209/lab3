@@ -26,30 +26,34 @@ int main(int argc, char *argv[])
         return 1;
     }
     
-    FILE *fp = fopen("saved_stack.txt", "w");
-    if (fp == NULL)
+    char answer[16];
+    do
     {
-        printf("Ошибка чтения файла");
-        return 1;
+        char line[LINE_SIZE];
+        Stack stack;
+        stack_init(&stack);
+        printf("Введите числа:");
+        if (fgets(line,sizeof(line),stdin) == NULL)
+        {
+            stack_clear(&stack);
+            return 1;
+        }
+        if (!parse_numbers_to_stack(line, &stack)) {
+            fprintf(stderr, "Некорректный ввод\n");
+        }
+        else {
+            stack_save_in_file(&stack,"Исходный: ","w");
+            stack_insertion_sort(&stack);
+            stack_save_in_file(&stack,"Отсортированный: ", "a");
+            stack_print(&stack);
+        }
+        stack_clear(&stack);
+        printf("Повторить? (y/n)");
+        if (fgets(answer,sizeof(answer),stdin) == NULL)
+        {
+            break;
+        }
     }
-    char line[LINE_SIZE];
-    Stack stack;
-
-    stack_init(&stack);
-
-    printf("Введите целые числа через пробел: ");
-
-    if (fgets(line, sizeof(line), stdin) == NULL) {
-        fprintf(stderr, "Ошибка чтения строки\n");
-        return 1;
-    }
-
-    if (!parse_numbers_to_stack(line, &stack)) {
-        fprintf(stderr, "Ошибка: введите целые числа через пробел\n");
-        return 1;
-    }
-    stack_save_in_file(&stack);
-    stack_insertion_sort(&stack);
-    stack_save_in_file(&stack);
+    while(answer[0] == 'y' || answer[0] == 'Y');
     return 0;
-}
+    }
