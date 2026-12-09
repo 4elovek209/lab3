@@ -43,7 +43,7 @@ int main(int argc, char *argv[])
         }
         else {
             stack_save_in_file(&stack,"Исходный: ","w");
-            stack_insertion_sort(&stack);
+            stack_merge_sort(&stack);
             stack_save_in_file(&stack,"Отсортированный: ", "a");
             stack_print(&stack);
         }
