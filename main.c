@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include<string.h>
 
+#include"benchmark.h"
 #include"file_stack.h"
 #include "input.h"
 #include "stack.h"
@@ -12,21 +13,28 @@ int main(int argc, char *argv[])
 {
 
     if (argc == 3 && strcmp(argv[1], "--file") == 0) {
-        return print_file(argv[2]);
+    return print_file(argv[2]);
     }
+
+    if (argc == 3 && strcmp(argv[1], "--benchmark") == 0) {
+        return benchmark_file(argv[2]);
+    }
+
     if (argc != 1) {
         fprintf(
             stderr,
             "Использование:\n"
             "  %s\n"
-            "  %s --file имя_файла\n",
+            "  %s --file имя_файла\n"
+            "  %s --benchmark тестовый_файл\n",
+            argv[0],
             argv[0],
             argv[0]
         );
+
         return 1;
     }
-    
-    char answer[16];
+    char answer[16] = {0};
     do
     {
         Stack stack;
